@@ -1,0 +1,11 @@
+# Melindungi folder inti aplikasi agar tidak dapat diakses langsung via URL browser
+Options -Indexes
+
+<FilesMatch "(^\.|\.sql$|\.log$|\.env$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(app|config|database|templates)/ - [F,L]
+</IfModule>
